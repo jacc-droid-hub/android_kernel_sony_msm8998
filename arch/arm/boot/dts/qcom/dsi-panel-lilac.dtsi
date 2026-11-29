@@ -401,9 +401,8 @@
 		somc,change-fps-send-byte = <4>;
 		somc,change-fps-porch-mask-pos = <3>;
 		somc,change-fps-porch-mask = <0xF0>;
-		/* The driver IC's porch field is 9 bits: 511 is the floor (~42 Hz). Larger values
-		 * wrap (40 Hz = 559 lands on 47, ~58 Hz). */
-		somc,change-fps-porch-range = <4 511>;
+		/* Sony validated up to 511 (42 Hz); 559 is 40 Hz, a divider of 120 */
+		somc,change-fps-porch-range = <4 560>;
 
 		somc,mdss-dsi-disp-on-in-hs = <0>;
 		somc,mdss-dsi-wait-time-before-post-on-cmd = <0>;
