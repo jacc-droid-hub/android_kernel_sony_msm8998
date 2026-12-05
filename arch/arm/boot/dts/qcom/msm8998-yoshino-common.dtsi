@@ -52,6 +52,16 @@
 					fsmgr_flags = "wait,verify";
 					status = "ok";
 			};
+
+			/* Sony's e-label, read by init for the exact variant (ro.sony.variant) */
+			lta-label {
+				compatible = "android,lta-label";
+				dev = "/dev/block/platform/soc/1da4000.ufshc/by-name/LTALabel";
+				type = "ext4";
+				mnt_flags = "ro,barrier=1";
+				fsmgr_flags = "nofail";
+				status = "ok";
+			};
 		};
 	};
 };
